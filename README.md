@@ -71,6 +71,24 @@ I enjoy working on problems where the difficult part isn't making the interface 
 
 # SELECTED WORK
 
+## 🧭 Covo
+
+### Private group planning for friends in Hyderabad
+
+I built **Covo** to answer a familiar group chat question — “Where are we going this weekend?” Friends can save places on a shared map, vote on ideas, agree on a budget, and turn the winning suggestion into a route.
+
+[**Open the live app ↗**](https://covo-hyd.vercel.app/) · [View repository →](https://github.com/Divij-8/Covo)
+
+<a href="https://covo-hyd.vercel.app/"><img src="https://raw.githubusercontent.com/Divij-8/Covo/main/docs/previews/discover-desktop.jpg" width="680" alt="Covo’s Hyderabad discovery screen featuring Charminar"></a>
+
+**Next.js · TypeScript · FastAPI · PostgreSQL · Supabase Auth · Vercel**
+
+One backend challenge was making a single WhatsApp invite work for a whole group. Covo checks the link and adds each member in one database transaction, so an owner can revoke access to the link while friends are joining. Admin invites remain single-use.
+
+[Architecture](https://github.com/Divij-8/Covo/blob/main/docs/architecture.md) · [Photo credits](https://covo-hyd.vercel.app/credits)
+
+---
+
 ## ⚡ VaultCore
 
 ### Double-Entry Distributed Ledger System
@@ -135,39 +153,13 @@ The project focuses on questions such as:
 
 ---
 
-## 🎮 Kaiser Quest
-
-### Educational RPG with an Adaptive Knowledge Engine
-
-A collaborative **2.5D pixel-art educational RPG** where learning is part of the game mechanics rather than a quiz layered onto a game.
-
-**Unity 6 · C# · Python · FastAPI · Adaptive Learning**
-
-- Mastery-based progression instead of traditional level gates
-- Bayesian Knowledge Tracing
-- Adaptive question difficulty
-- Named misconception detection
-- Concept dependencies and forgetting
-- AI-generated content → validation → difficulty estimation → human verification
-- Offline-first knowledge engine running inside the game
-- Python backend for content generation, validation and analytics
-- Automated Unity and Python testing
-
-The system currently models **88 concepts**, with a verified question pipeline and separate Unity/Python implementations of the knowledge engine.
-
-**Role:** Collaborating with the Kaiser Quest team.
-
-[View Repository →](https://github.com/arnav-mishra28/KaiserQuest)
-
----
-
 # CURRENTLY BUILDING
 
 | Project | Focus |
 |:---|:---|
 | **AegisMCP** | Secure execution and control infrastructure for AI agents |
 | **MarketAtlas** | Multi-agent intelligence, evidence and real-time systems |
-| **Kaiser Quest** | Adaptive learning systems and educational game architecture |
+| [**Covo**](https://covo-hyd.vercel.app/) | Private group discovery, collaborative planning and invitation security |
 | **Cloud** | AWS architecture and distributed infrastructure |
 
 ---
