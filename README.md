@@ -1,283 +1,78 @@
-<div align="center">
+<p align="center">
+  <img src="assets/divij.png" width="100%" alt="Divij Mazumdar · Backend engineering and AI infrastructure · Hyderabad, India">
+</p>
 
-# DIVIJ MAZUMDAR
+<p align="center">
+  <strong><a href="https://www.linkedin.com/in/divij-mazumdar-b59016261/">LinkedIn ↗</a></strong>
+  &nbsp; · &nbsp;
+  <a href="#selected-work">Work</a>
+  &nbsp; · &nbsp;
+  <a href="#toolkit">Toolkit</a>
+  &nbsp; · &nbsp;
+  <a href="#certifications">Credentials</a>
+</p>
 
-### AI-Native Backend & Systems Engineering
+I’m **Divij**, a B.Tech student in **Artificial Intelligence & Data Science at KL University Hyderabad**. I build backend services and the infrastructure that connects AI agents to tools and data.
 
-**Backend systems · AI infrastructure · Distributed data · Security**
+My favorite problems involve timing and trust. Can a friend join a group at the exact moment an invite is revoked? Who gets to decide which tools an AI agent can use?
 
-Building software where **backend engineering and AI systems** meet — from transactional services and real-time intelligence platforms to infrastructure for AI agents.
+## Selected work
 
-<br/>
+### 01 &nbsp; [Covo](https://github.com/Divij-8/Covo) &nbsp; · &nbsp; Plans for private groups
 
-<a href="https://github.com/Divij-8">
-<img src="https://img.shields.io/badge/GitHub-Divij--8-161616?style=for-the-badge&logo=github&logoColor=white"/>
-</a>
-<a href="https://www.linkedin.com/in/divij-mazumdar-b59016261/">
-<img src="https://img.shields.io/badge/LinkedIn-Connect-161616?style=for-the-badge&logo=linkedin&logoColor=white"/>
-</a>
+I built Covo to turn “we should go there” into a plan. Friends can save places in Hyderabad, compare schedules, vote on a route, and share photos after the outing.
 
-<br/><br/>
+<a href="https://covo-hyd.vercel.app/"><img src="https://raw.githubusercontent.com/Divij-8/Covo/main/docs/previews/discover-desktop.jpg" width="100%" alt="Covo’s discovery screen with Charminar and a selection of places in Hyderabad"></a>
 
-<img src="https://komarev.com/ghpvc/?username=Divij-8&style=flat-square&color=161616&label=PROFILE+VIEWS"/>
+**Inside the backend** · A single WhatsApp link can bring in the whole group. To handle a join and a revocation arriving together, I made both operations update the same invitation row. PostgreSQL orders the writes, and a unique constraint prevents duplicate memberships.
 
-</div>
+`Next.js` `TypeScript` `FastAPI` `PostgreSQL` `Supabase Auth` `Vercel`
 
----
-
-## ABOUT
-
-I'm a B.Tech student in **Artificial Intelligence & Data Science at KL University Hyderabad**, focused on understanding how real software systems are designed, secured and operated.
-
-My work sits at the intersection of:
-
-- **Backend engineering** — APIs, authentication, transactions, concurrency and state
-- **AI systems** — agents, RAG, LLM applications and MCP
-- **Distributed data** — PostgreSQL, Redis, event-driven systems and real-time pipelines
-- **Cloud & DevOps** — AWS, Docker and CI/CD
-- **Security** — access control, execution boundaries and policy
-
-I enjoy working on problems where the difficult part isn't making the interface work — it's making the **system underneath it reliable**.
-
-> **Build → Break → Understand → Rebuild**
+[**Open Covo ↗**](https://covo-hyd.vercel.app/) &nbsp; · &nbsp; [Source](https://github.com/Divij-8/Covo) &nbsp; · &nbsp; [Invitation tests](https://github.com/Divij-8/Covo/blob/main/apps/api/tests/test_invitations_api.py) &nbsp; · &nbsp; [Photo credits](https://covo-hyd.vercel.app/credits)
 
 ---
 
-## ENGINEERING FOCUS
+### 02 &nbsp; [VaultCore](https://github.com/Divij-8/VaultCore) &nbsp; · &nbsp; Double-entry ledger
 
-```text
-                         AI APPLICATIONS
-                    Agents · LLMs · RAG · MCP
-                              │
-                              ▼
-             ┌─────────────────────────────────┐
-             │                                 │
-             ▼                                 ▼
-         BACKEND                         AI INFRASTRUCTURE
-     APIs · Auth · State              Tools · Execution · Policy
-     Transactions · Concurrency       Context · Retrieval
-             │                                 │
-             └───────────────┬─────────────────┘
-                             ▼
-                    DATA & DISTRIBUTED
-                 PostgreSQL · Redis · Events
-                             │
-                             ▼
-                       CLOUD & DEVOPS
-                       AWS · Docker · CI/CD
-```
+**What happens when a transfer is retried?** VaultCore uses idempotency keys to recognize repeated requests. It locks accounts in a consistent order and records the debit and credit in one transaction.
 
----
+`Java 21` `Spring Boot` `PostgreSQL` `Redis` `Testcontainers`
 
-# SELECTED WORK
+### 03 &nbsp; [AegisMCP](https://github.com/Divij-8/AegisMCP) &nbsp; · &nbsp; AI tool security
 
-## 🧭 Covo
+**Should an agent be allowed to run this tool?** AegisMCP checks the caller, policy, and risk before a request reaches an MCP server. The gateway can allow the call, deny it, or pause for human approval. An audit trail records the decision.
 
-### Private group planning for friends in Hyderabad
+`TypeScript` `Fastify` `MCP` `PostgreSQL`
 
-I built **Covo** to answer a familiar group chat question — “Where are we going this weekend?” Friends can save places on a shared map, vote on ideas, agree on a budget, and turn the winning suggestion into a route.
+### 04 &nbsp; [MarketAtlas](https://github.com/MarketAtlasX/MarketAtlas) &nbsp; · &nbsp; Geopolitical intelligence
 
-[**Open the live app ↗**](https://covo-hyd.vercel.app/) · [View repository →](https://github.com/Divij-8/Covo)
+**What evidence connects an event to a market?** I collaborate on a real-time globe where users can select an event, trace its potential effects on assets, and question an AI assistant grounded in the same evidence they see.
 
-<a href="https://covo-hyd.vercel.app/"><img src="https://raw.githubusercontent.com/Divij-8/Covo/main/docs/previews/discover-desktop.jpg" width="680" alt="Covo’s Hyderabad discovery screen featuring Charminar"></a>
+`React` `WebGL` `FastAPI` `Celery` `WebSockets`
 
-**Next.js · TypeScript · FastAPI · PostgreSQL · Supabase Auth · Vercel**
+## Toolkit
 
-One backend challenge was making a single WhatsApp invite work for a whole group. Covo checks the link and adds each member in one database transaction, so an owner can revoke access to the link while friends are joining. Admin invites remain single-use.
+| Area | Technologies |
+| :--- | :--- |
+| Languages | Java, Python, TypeScript, JavaScript, SQL |
+| Services & data | Spring Boot, FastAPI, Fastify, PostgreSQL, Redis, MySQL |
+| AI systems | Tool calling, MCP, retrieval-augmented generation, knowledge graphs |
+| Web | Next.js, React, Vite, Tailwind CSS |
+| Infrastructure | AWS, Azure, Docker, GitHub Actions |
 
-[Architecture](https://github.com/Divij-8/Covo/blob/main/docs/architecture.md) · [Photo credits](https://covo-hyd.vercel.app/credits)
+## Certifications
+
+- **AWS** · Certified Cloud Practitioner
+- **Microsoft** · Azure Fundamentals (AZ-900)
+- **MongoDB** · Associate Developer
+- **Automation Anywhere** · Certified Advanced RPA Professional
+
+Currently preparing for **AWS Certified Solutions Architect – Associate**.
 
 ---
 
-## ⚡ VaultCore
-
-### Double-Entry Distributed Ledger System
-
-A transaction-focused backend built to explore **financial consistency, concurrency and reliable state transitions**.
-
-**Java 21 · Spring Boot · PostgreSQL · Redis · JWT · Testcontainers**
-
-- Double-entry ledger architecture
-- Idempotent transfers
-- Pessimistic locking with ordered lock acquisition
-- Transactional consistency
-- JWT authentication
-- Integration testing with Testcontainers
-- GitHub Actions CI
-
-**Focus:** concurrency, consistency, transactions and backend architecture.
-
-[View Repository →](https://github.com/Divij-8/VaultCore)
-
----
-
-## 🌍 MarketAtlas
-
-### AI-Powered Geopolitical & Market Intelligence
-
-A collaborative platform connecting **geopolitical events, entities and market data** to generate evidence-backed intelligence and trading signals.
-
-**React · Vite · Python · AI Agents · PostgreSQL · WebSockets · Market Data**
-
-- Multi-agent intelligence pipeline
-- Geopolitical event ingestion
-- Entity and knowledge-graph integration
-- Real-time world visualization
-- WebSocket-driven live updates
-- Evidence-backed intelligence
-- Market signal generation
-- Voice-driven dashboard interaction
-
-**Role:** Collaborative engineering across frontend, backend, intelligence pipelines and real-time systems.
-
-[View Project →](https://github.com/MarketAtlasX/MarketAtlas)
-
----
-
-## 🛡️ AegisMCP
-
-### Security & Control Plane for MCP Systems
-
-Exploring the infrastructure required to let AI agents interact with external tools **without turning tool access into an uncontrolled execution boundary**.
-
-**MCP · AI Agents · API Security · Policy · Execution Control**
-
-The project focuses on questions such as:
-
-- Who can access a tool?
-- What operations are permitted?
-- Where should execution boundaries exist?
-- How can tool activity be observed and audited?
-
-[View Repository →](https://github.com/Divij-8/AegisMCP)
-
----
-
-# CURRENTLY BUILDING
-
-| Project | Focus |
-|:---|:---|
-| **AegisMCP** | Secure execution and control infrastructure for AI agents |
-| **MarketAtlas** | Multi-agent intelligence, evidence and real-time systems |
-| [**Covo**](https://covo-hyd.vercel.app/) | Private group discovery, collaborative planning and invitation security |
-| **Cloud** | AWS architecture and distributed infrastructure |
-
----
-
-# TECH STACK
-
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=java,python,ts,js&theme=dark"/>
-
-**LANGUAGES**
-
-Java · Python · TypeScript · JavaScript · SQL
-
-<br/><br/>
-
-<img src="https://skillicons.dev/icons?i=spring,fastapi,postgres,redis,mysql&theme=dark"/>
-
-**BACKEND & DATA**
-
-Spring Boot · FastAPI · REST · JWT · PostgreSQL · Redis · MySQL
-
-<br/><br/>
-
-<img src="https://skillicons.dev/icons?i=aws,azure,docker,githubactions&theme=dark"/>
-
-**CLOUD & DEVOPS**
-
-AWS · Azure · Docker · GitHub Actions
-
-<br/><br/>
-
-<img src="https://skillicons.dev/icons?i=react,vite&theme=dark"/>
-
-**FRONTEND**
-
-React · Vite
-
-<br/><br/>
-
-**AI & SYSTEMS**
-
-LLM Applications · Agentic AI · RAG · MCP · Machine Learning · Deep Learning
-
-</div>
-
----
-
-# ENGINEERING INTERESTS
-
-```text
-BACKEND SYSTEMS
-├── API Design
-├── Authentication & Authorization
-├── Transactions & Consistency
-├── Concurrency
-└── Distributed State
-
-AI SYSTEMS
-├── Agent Architectures
-├── RAG
-├── Tool Use
-├── MCP
-└── AI Infrastructure
-
-DATA
-├── PostgreSQL
-├── Redis
-├── Event Pipelines
-├── Knowledge Graphs
-└── Real-Time Data
-
-INFRASTRUCTURE
-├── AWS
-├── Azure
-├── Docker
-├── CI/CD
-└── Observability
-```
-
----
-
-# CERTIFICATIONS
-
-| Certification | Status |
-|:---|:---:|
-| **AWS Certified Cloud Practitioner** | ✓ Earned |
-| **Microsoft Azure Fundamentals — AZ-900** | ✓ Earned |
-| **MongoDB Associate Developer** | ✓ Earned |
-| **Automation Anywhere Certified Advanced RPA Professional** | ✓ Earned |
-| **AWS Certified Solutions Architect — Associate** | → Preparing |
-
----
-
-# GITHUB
-
-<div align="center">
-
-<img src="https://github-readme-stats.vercel.app/api?username=Divij-8&show_icons=true&bg_color=0D1117&title_color=FFFFFF&text_color=8B949E&icon_color=FFFFFF&border_color=21262D&border_radius=8" height="165"/>
-
-<img src="https://streak-stats.demolab.com?user=Divij-8&background=0D1117&ring=FFFFFF&fire=FFFFFF&currStreakLabel=FFFFFF&sideLabels=8B949E&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=6E7681&stroke=21262D&border=21262D&border_radius=8" height="165"/>
-
-</div>
-
----
-
-<div align="center">
-
-## BUILD → BREAK → LEARN → REBUILD
-
-<br/>
-
-<a href="https://github.com/Divij-8"><b>GitHub</b></a>
-&nbsp; · &nbsp;
-<a href="https://www.linkedin.com/in/divij-mazumdar-b59016261/"><b>LinkedIn</b></a>
-
-<br/><br/>
-
-<sub>AI-native systems · Backend engineering · Constantly rebuilding</sub>
-
-</div>
+<p align="center">
+  <strong>Working on a backend or AI infrastructure problem?</strong><br>
+  <a href="https://www.linkedin.com/in/divij-mazumdar-b59016261/">Let’s connect on LinkedIn ↗</a>
+  &nbsp; · &nbsp; <a href="https://github.com/Divij-8?tab=repositories">Browse all repositories</a>
+</p>
