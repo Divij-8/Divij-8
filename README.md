@@ -14,21 +14,21 @@
 
 I’m **Divij**, a B.Tech student in **Artificial Intelligence & Data Science at KL University Hyderabad**. I build backend services and the infrastructure that connects AI agents to tools and data.
 
-My favorite problems involve timing and trust. Can a friend join a group at the exact moment an invite is revoked? Who gets to decide which tools an AI agent can use?
+I’m especially interested in how systems handle uncertainty. How much evidence sits behind a headline? Who gets to decide which tools an AI agent can use?
 
 ## Selected work
 
 ### 01 &nbsp; [MarketAtlas](https://github.com/MarketAtlasX/MarketAtlas) &nbsp; · &nbsp; Geopolitics and markets
 
-**How might a chip export ban affect a portfolio?** I built MarketAtlas with [@arnav-mishra28](https://github.com/arnav-mishra28) and [@jayanth0075](https://github.com/jayanth0075). You can explore news on a 3D globe, test a hypothetical disruption against a portfolio, and revisit the simulation report. Results depend on the scenario assumptions.
+**What can a headline tell us about markets?** I built MarketAtlas with [@arnav-mishra28](https://github.com/arnav-mishra28) and [@jayanth0075](https://github.com/jayanth0075). Pick a story on the globe, follow it back to the publisher, or test how a hypothetical disruption might affect a portfolio.
 
-<a href="https://marketatlasx.vercel.app/"><img src="assets/marketatlas-globe.jpg" width="100%" alt="MarketAtlas demo showing the interactive globe, event feed and evidence panel"></a>
+<a href="https://marketatlasx.vercel.app/"><img src="https://raw.githubusercontent.com/MarketAtlasX/MarketAtlas/main/docs/screenshots/01-Live-dashboard.jpg" width="100%" alt="MarketAtlas public beta with a 3D globe, recent headlines and the evidence behind a France 24 report"></a>
 
-**Engineering trade-offs** · We kept hosting costs down by scheduling news checks every 15 minutes and running the optional ATLAS language model in the browser. That means a first-use download of about 175 MB. News coverage varies by country and market charts can be delayed.
+**A lesson from building it** · Our refresh job could succeed while the newest story was still a day old. We separated publication time from the last feed check and made all 13 feeds visible. We also show what goes into an evidence score. An 83% score means five of six checks passed. Readers can see which check was missing and judge the source for themselves.
 
 `React` `TypeScript` `FastAPI` `PostgreSQL` `Supabase` `Transformers.js` `Vercel`
 
-[**Try the public beta ↗**](https://marketatlasx.vercel.app/) &nbsp; · &nbsp; [Source](https://github.com/MarketAtlasX/MarketAtlas) &nbsp; · &nbsp; [Simulation test](https://github.com/MarketAtlasX/MarketAtlas/blob/main/backend/tests/test_embedded_report.py)
+[**Try the public beta ↗**](https://marketatlasx.vercel.app/) &nbsp; · &nbsp; [Source](https://github.com/MarketAtlasX/MarketAtlas) &nbsp; · &nbsp; [Evidence tests](https://github.com/MarketAtlasX/MarketAtlas/blob/main/backend/tests/test_news_evidence.py) &nbsp; · &nbsp; [Simulation test](https://github.com/MarketAtlasX/MarketAtlas/blob/main/backend/tests/test_embedded_report.py)
 
 ---
 
