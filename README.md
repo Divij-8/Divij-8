@@ -18,7 +18,21 @@ My favorite problems involve timing and trust. Can a friend join a group at the 
 
 ## Selected work
 
-### 01 &nbsp; [Covo](https://github.com/Divij-8/Covo) &nbsp; · &nbsp; Plans for private groups
+### 01 &nbsp; [MarketAtlas](https://github.com/MarketAtlasX/MarketAtlas) &nbsp; · &nbsp; Geopolitics and markets
+
+**How might a chip export ban affect a portfolio?** I built MarketAtlas with [@arnav-mishra28](https://github.com/arnav-mishra28) and [@jayanth0075](https://github.com/jayanth0075). You can explore news on a 3D globe, test a hypothetical disruption against a portfolio, and revisit the simulation report. Results depend on the scenario assumptions.
+
+<a href="https://marketatlasx.vercel.app/"><img src="assets/marketatlas-globe.jpg" width="100%" alt="MarketAtlas demo showing the interactive globe, event feed and evidence panel"></a>
+
+**Engineering trade-offs** · We kept hosting costs down by scheduling news checks every 15 minutes and running the optional ATLAS language model in the browser. That means a first-use download of about 175 MB. News coverage varies by country and market charts can be delayed.
+
+`React` `TypeScript` `FastAPI` `PostgreSQL` `Supabase` `Transformers.js` `Vercel`
+
+[**Try the public beta ↗**](https://marketatlasx.vercel.app/) &nbsp; · &nbsp; [Source](https://github.com/MarketAtlasX/MarketAtlas) &nbsp; · &nbsp; [Simulation test](https://github.com/MarketAtlasX/MarketAtlas/blob/main/backend/tests/test_embedded_report.py)
+
+---
+
+### 02 &nbsp; [Covo](https://github.com/Divij-8/Covo) &nbsp; · &nbsp; Plans for private groups
 
 I built Covo to turn “we should go there” into a plan. Friends can save places in Hyderabad, compare schedules, vote on a route, and share photos after the outing.
 
@@ -32,23 +46,17 @@ I built Covo to turn “we should go there” into a plan. Friends can save plac
 
 ---
 
-### 02 &nbsp; [VaultCore](https://github.com/Divij-8/VaultCore) &nbsp; · &nbsp; Double-entry ledger
+### 03 &nbsp; [VaultCore](https://github.com/Divij-8/VaultCore) &nbsp; · &nbsp; Double-entry ledger
 
 **What happens when a transfer is retried?** VaultCore uses idempotency keys to recognize repeated requests. It locks accounts in a consistent order and records the debit and credit in one transaction.
 
 `Java 21` `Spring Boot` `PostgreSQL` `Redis` `Testcontainers`
 
-### 03 &nbsp; [AegisMCP](https://github.com/Divij-8/AegisMCP) &nbsp; · &nbsp; AI tool security
+### 04 &nbsp; [AegisMCP](https://github.com/Divij-8/AegisMCP) &nbsp; · &nbsp; AI tool security
 
 **Should an agent be allowed to run this tool?** AegisMCP checks the caller, policy, and risk before a request reaches an MCP server. The gateway can allow the call, deny it, or pause for human approval. An audit trail records the decision.
 
 `TypeScript` `Fastify` `MCP` `PostgreSQL`
-
-### 04 &nbsp; [MarketAtlas](https://github.com/MarketAtlasX/MarketAtlas) &nbsp; · &nbsp; Geopolitical intelligence
-
-**What evidence connects an event to a market?** I collaborate on a real-time globe where users can select an event, trace its potential effects on assets, and question an AI assistant grounded in the same evidence they see.
-
-`React` `WebGL` `FastAPI` `Celery` `WebSockets`
 
 ## Toolkit
 
